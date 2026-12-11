@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-pe-format="mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kettle — mobile format (demo)</title>
+<link rel="stylesheet" href="../../skills/presentation/assets/runtime/pitchentic.css">
+<style>
+  :root {
+    --pe-bg: #15110E; --pe-fg: #FBF7F2; --pe-muted: rgba(251, 247, 242, .64); --pe-faint: rgba(251, 247, 242, .4);
+    --pe-accent: #E8643C; --pe-accent-2: #F4A259;
+    --pe-surface: rgba(251, 247, 242, .05); --pe-surface-2: rgba(251, 247, 242, .09); --pe-border: rgba(251, 247, 242, .12);
+  }
+</style>
+</head>
+<body>
+<main class="pe-deck">
+
+  <section class="pe-slide pe-glow pe-center" data-pe-title="Kettle">
+    <h1 class="pe-hero" data-pe-enter="rise">Dinner, <span class="pe-gradient-text">decided.</span></h1>
+    <p class="pe-lead" data-pe-enter="fade" data-pe-delay="200">Swipe up to see how Kettle plans your week.</p>
+  </section>
+
+  <section class="pe-slide pe-top" data-pe-title="Product">
+    <div class="pe-kicker" data-pe-enter="fade">The product</div>
+    <h2 class="pe-h1" data-pe-enter="rise">Plan, cook, shop.</h2>
+    <div class="pe-stage pe-fill">
+      <div class="pe-device" data-device="iphone" data-viewport="402x874"
+           data-flow="screens/home.html|screens/recipe.html|screens/list.html" data-taps="50,40|50,93|"
+           data-pe-enter="float" style="width: 560px"></div>
+    </div>
+  </section>
+
+  <section class="pe-slide" data-pe-title="Numbers">
+    <div class="pe-kicker" data-pe-enter="fade">Placeholder numbers</div>
+    <div class="pe-col" data-pe-stagger="120" style="gap: 64px">
+      <div class="pe-stat" data-pe-enter="rise"><div class="pe-stat-value"><span data-pe-count="6000" data-pe-compact>6K</span></div><div class="pe-stat-label">weekly planners</div></div>
+      <div class="pe-stat" data-pe-enter="rise"><div class="pe-stat-value"><span data-pe-count="42" data-pe-suffix="%">42%</span></div><div class="pe-stat-label">plan again next week</div></div>
+    </div>
+  </section>
+
+  <section class="pe-slide pe-glow" data-pe-title="Contact">
+    <h2 class="pe-hero" data-pe-enter="rise">Thank you.</h2>
+    <div class="pe-contact" data-pe-stagger="90">
+      <a href="mailto:hello@kettle.example" data-pe-enter="left"><i>✉</i>hello@kettle.example</a>
+      <a href="https://kettle.example" data-pe-enter="left"><i>↗</i>kettle.example</a>
+    </div>
+  </section>
+
+</main>
+<script src="../../skills/presentation/assets/runtime/pitchentic.js"></script>
+</body>
+</html>

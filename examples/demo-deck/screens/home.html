@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=402">
+<link rel="stylesheet" href="shared.css">
+<style>
+.wrap{padding:6px 20px 0}
+h1{font:700 34px/1.1 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:15px}
+.days{display:flex;gap:8px;margin:18px 0}
+.day{flex:1;border-radius:14px;padding:10px 0;text-align:center;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.day b{display:block;font-size:17px;color:var(--ink);margin-top:3px}
+.day.on{background:var(--ink);border-color:var(--ink);color:#bbb}.day.on b{color:#fff}
+.hero{position:relative;height:210px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#F6B26B,#E8643C 60%,#B9412A);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .bowl{position:absolute;right:-24px;top:-20px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFE3B5,#F7C77C 45%,#D9874A 70%,#9C4B26)}
+.hero .bowl::after{content:"";position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 30% 35%,#7FB069 0 14px,transparent 15px),radial-gradient(circle at 62% 48%,#E4572E 0 16px,transparent 17px),radial-gradient(circle at 44% 68%,#F3DE8A 0 13px,transparent 14px),#F9E0B5}
+.hero small{font:600 12px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero h2{font:700 24px/1.15 -apple-system,system-ui;margin-top:6px;max-width:200px}
+.meta{display:flex;gap:10px;margin-top:10px;font-size:13px;font-weight:600}
+.meta span{background:rgba(255,255,255,.22);padding:5px 10px;border-radius:99px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec h3{font:700 20px/1 -apple-system,system-ui}
+.sec a{color:var(--brand);font-size:15px;text-decoration:none}
+.row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.thumb{width:56px;height:56px;border-radius:12px;flex:none}
+.row b{display:block;font-size:16px}
+.row span{font-size:13px;color:var(--muted)}
+.check{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line)}
+.check.done{background:var(--green);border-color:var(--green)}
+</style></head><body>
+<div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="bat"></i></span></div>
+<div class="wrap">
+  <div class="sub">Thursday, March 12</div>
+  <h1>This week</h1>
+  <div class="days">
+    <div class="day">Mon<b>9</b></div><div class="day">Tue<b>10</b></div><div class="day">Wed<b>11</b></div>
+    <div class="day on">Thu<b>12</b></div><div class="day">Fri<b>13</b></div><div class="day">Sat<b>14</b></div><div class="day">Sun<b>15</b></div>
+  </div>
+  <div class="hero" data-goto="recipe.html">
+    <div class="bowl"></div>
+    <small>Tonight · Dinner</small>
+    <h2>Roasted veggie grain bowl</h2>
+    <div class="meta"><span>35 min</span><span>4 servings</span><span>540 kcal</span></div>
+  </div>
+  <div class="sec"><h3>Today</h3><a>Edit plan</a></div>
+  <div class="row"><div class="thumb" style="background:linear-gradient(135deg,#F3DE8A,#E9B949)"></div><div><b>Overnight oats</b><span>Breakfast · 5 min</span></div><div class="check done"></div></div>
+  <div class="row"><div class="thumb" style="background:linear-gradient(135deg,#B8D8A0,#5E9C5A)"></div><div><b>Lemon chickpea salad</b><span>Lunch · 15 min</span></div><div class="check done"></div></div>
+</div>
+<nav class="tabbar">
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Plan</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Recipes</div>
+  <div class="tab" data-goto="list.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Groceries</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../../../skills/presentation/assets/runtime/pitchentic-screen.js"></script>
+</body></html>

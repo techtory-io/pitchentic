@@ -1,0 +1,14 @@
+{
+  "name": "pitchentic-marketplace",
+  "description": "The marketplace for the Pitchentic Claude Code plugin.",
+  "owner": {
+    "name": "Techtory"
+  },
+  "plugins": [
+    {
+      "name": "pitchentic",
+      "source": "./",
+      "description": "Turn a web, native, or cross-platform app codebase into an interactive, 60fps HTML pitch presentation with live screen replicas, generated mock data, and optional market and competitor research."
+    }
+  ]
+}

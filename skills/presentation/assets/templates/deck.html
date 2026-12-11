@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Pitchentic deck starter. Copy to pitchentic/deck/index.html, set the format,
+     replace every {{…}}, and delete the slide patterns you do not use.
+     Reference: references/runtime-api.md -->
+<html lang="{{lang}}" data-pe-format="{{desktop|mobile}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{Product}} — {{Purpose}}</title>
+<link rel="stylesheet" href="runtime/pitchentic.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main class="pe-deck">
+
+  <!-- Title: logo morphs into the next slide -->
+  <section class="pe-slide pe-glow" data-pe-title="{{Product}}" data-pe-transition="zoom">
+    <div class="pe-split">
+      <div class="pe-col">
+        <img class="pe-app-icon" src="assets/{{app-icon.png}}" alt="" data-pe-enter="pop" data-pe-morph="logo">
+        <h1 class="pe-hero" data-pe-enter="rise" data-pe-delay="100">{{One-line value proposition}}</h1>
+        <p class="pe-lead" data-pe-enter="fade" data-pe-delay="250">{{Supporting line}}</p>
+      </div>
+      <div class="pe-stage">
+        <div class="pe-device pe-tilt-right" data-device="iphone" data-viewport="402x874" data-src="screens/{{home}}.html"
+             data-pe-enter="float" data-pe-delay="200" data-pe-depth="0.025" style="width: 420px" aria-label="{{Product}} home screen"></div>
+      </div>
+    </div>
+    <aside class="pe-notes">{{What to say}}</aside>
+  </section>
+
+  <!-- Statement + stats with counters and a source line -->
+  <section class="pe-slide" data-pe-title="Problem">
+    <div class="pe-kicker" data-pe-enter="fade">The problem</div>
+    <h2 class="pe-h1" data-pe-enter="rise">{{The pain, as a sentence}}</h2>
+    <div class="pe-grid-3" data-pe-stagger="120">
+      <div class="pe-stat" data-pe-enter="rise"><div class="pe-stat-value"><span data-pe-count="{{n}}" data-pe-suffix="%">{{n}}%</span></div><div class="pe-stat-label">{{label}}</div></div>
+    </div>
+    <div class="pe-source">Source: {{publisher, title, year}}</div>
+    <aside class="pe-notes">{{What to say}}</aside>
+  </section>
+
+  <!-- Product: text + live device flow with taps -->
+  <section class="pe-slide" data-pe-title="Solution">
+    <div class="pe-split">
+      <div class="pe-col">
+        <div class="pe-kicker" data-pe-enter="fade">{{Product}}</div>
+        <h2 class="pe-h1" data-pe-enter="rise">{{Headline}}</h2>
+        <ul class="pe-list" data-pe-stagger="110">
+          <li data-pe-enter="left">{{Benefit tied to a real feature}}</li>
+        </ul>
+      </div>
+      <div class="pe-stage">
+        <div class="pe-device" data-device="iphone" data-viewport="402x874"
+             data-flow="screens/{{a}}.html|screens/{{b}}.html|screens/{{c}}.html" data-taps="{{x,y}}|{{x,y}}|"
+             data-pe-enter="float" style="width: 430px"></div>
+      </div>
+    </div>
+    <aside class="pe-notes">{{What to say; what the phone shows}}</aside>
+  </section>
+
+  <!-- Interactive try-it -->
+  <section class="pe-slide pe-center" data-pe-title="Try it">
+    <h2 class="pe-h1" data-pe-enter="rise">{{Tap through it.}}</h2>
+    <div class="pe-device" data-device="iphone" data-viewport="402x874" data-src="screens/{{home}}.html" data-interactive
+         data-pe-enter="tilt" style="width: 400px"></div>
+    <aside class="pe-notes">{{Which taps work}}</aside>
+  </section>
+
+  <!-- Web app in a browser frame, auto-scrolling a long page -->
+  <section class="pe-slide pe-top" data-pe-title="Web">
+    <h2 class="pe-h2" data-pe-enter="rise">{{Headline}}</h2>
+    <div class="pe-device" data-device="browser" data-url="{{app.example.com}}" data-viewport="1440x900" data-content-height="{{1800}}"
+         data-src="screens/{{dashboard}}.html" data-scroll="6000" data-pe-enter="tilt" style="width: 1100px; margin: 0 auto"></div>
+    <aside class="pe-notes">{{What to say}}</aside>
+  </section>
+
+  <!-- Comparison table revealed row by row -->
+  <section class="pe-slide" data-pe-title="Competition">
+    <h2 class="pe-h2" data-pe-enter="rise">{{Where we fit}}</h2>
+    <table class="pe-table" data-pe-enter="fade">
+      <thead><tr><th></th><th class="is-us">{{Product}}</th><th>{{Alternative}}</th></tr></thead>
+      <tbody>
+        <tr><td>{{Dimension}}</td><td class="is-us pe-yes"></td><td class="pe-no"></td></tr>
+        <tr data-pe-build="1"><td>{{Dimension}}</td><td class="is-us pe-yes"></td><td class="pe-part"></td></tr>
+      </tbody>
+    </table>
+    <div class="pe-source">Sources: research.md ({{date}})</div>
+    <aside class="pe-notes">{{What to say}}</aside>
+  </section>
+
+  <!-- Contact -->
+  <section class="pe-slide pe-glow" data-pe-title="Contact" data-pe-transition="zoom">
+    <div class="pe-split">
+      <div class="pe-col">
+        <h2 class="pe-hero" data-pe-enter="rise">{{Thank you.}}</h2>
+        <div class="pe-contact" data-pe-stagger="90">
+          <span data-pe-enter="left"><i>👤</i>{{Name · Role}}</span>
+          <a href="mailto:{{email}}" data-pe-enter="left"><i>✉</i>{{email}}</a>
+          <a href="https://{{website}}" data-pe-enter="left"><i>↗</i>{{website}}</a>
+        </div>
+      </div>
+      <div class="pe-stage">
+        <img class="pe-app-icon" src="assets/{{app-icon.png}}" alt="" data-pe-enter="pop">
+      </div>
+    </div>
+    <aside class="pe-notes">{{Closing line}}</aside>
+  </section>
+
+</main>
+<script src="runtime/pitchentic.js"></script>
+</body>
+</html>

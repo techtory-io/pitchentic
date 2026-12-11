@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1280">
+<link rel="stylesheet" href="shared.css">
+<style>
+html,body{overflow:visible;height:auto}
+body{display:grid;grid-template-columns:232px 1fr;min-height:1300px}
+aside{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px/1 system-ui;margin:0 8px 24px}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#F4A259,#E8643C)}
+.nav{padding:10px 12px;border-radius:10px;font-size:15px;color:var(--muted)}
+.nav.on{background:#FDEDE6;color:var(--brand);font-weight:600}
+main{padding:28px 36px}
+h1{font:700 30px/1.1 system-ui;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.btn{background:var(--brand);color:#fff;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.d{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.d h4{font:600 13px/1 system-ui;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.d.on{border-color:var(--brand);box-shadow:0 0 0 3px #FDEDE6}
+.m{border-radius:12px;padding:10px;font-size:13px;font-weight:600;color:#fff;min-height:84px;display:flex;align-items:flex-end}
+.a{background:linear-gradient(135deg,#F6B26B,#E8643C)}.b{background:linear-gradient(135deg,#9CC98A,#4E8F52)}.c{background:linear-gradient(135deg,#F3DE8A,#D9A441)}.e{background:linear-gradient(135deg,#C9A3E8,#7E5BB5)}
+.d span{font-size:12px;color:var(--muted)}
+h2{font:700 20px/1 system-ui;margin:32px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .ph{height:150px}
+.card div.t{padding:14px}
+.card b{display:block;font-size:16px}.card span{font-size:13px;color:var(--muted)}
+</style></head><body>
+<aside><div class="logo"><i></i>Kettle</div><div class="nav on">Week plan</div><div class="nav">Recipes</div><div class="nav">Groceries</div><div class="nav">Household</div></aside>
+<main>
+  <div class="top"><h1>Week of March 9</h1><div class="btn">Generate plan</div></div>
+  <div class="week">
+    <div class="d"><h4>Mon</h4><div class="m b">Lemon chickpea salad</div><span>20 min</span></div>
+    <div class="d"><h4>Tue</h4><div class="m c">Sheet-pan gnocchi</div><span>30 min</span></div>
+    <div class="d"><h4>Wed</h4><div class="m e">Miso noodle soup</div><span>25 min</span></div>
+    <div class="d on"><h4>Thu</h4><div class="m a">Roasted veggie grain bowl</div><span>35 min</span></div>
+    <div class="d"><h4>Fri</h4><span>Eating out</span></div>
+    <div class="d"><h4>Sat</h4><div class="m c">Homemade pizza</div><span>45 min</span></div>
+    <div class="d"><h4>Sun</h4><div class="m b">Herb roast chicken</div><span>70 min</span></div>
+  </div>
+  <h2>Suggested for next week</h2>
+  <div class="grid">
+    <div class="card"><div class="ph a"></div><div class="t"><b>Harissa salmon</b><span>25 min · 4 servings</span></div></div>
+    <div class="card"><div class="ph b"></div><div class="t"><b>Green curry</b><span>30 min · 4 servings</span></div></div>
+    <div class="card"><div class="ph e"></div><div class="t"><b>Beet risotto</b><span>40 min · 4 servings</span></div></div>
+    <div class="card"><div class="ph c"></div><div class="t"><b>Corn fritters</b><span>20 min · 4 servings</span></div></div>
+    <div class="card"><div class="ph a"></div><div class="t"><b>Tomato galette</b><span>50 min · 6 servings</span></div></div>
+    <div class="card"><div class="ph b"></div><div class="t"><b>Pesto pasta</b><span>15 min · 4 servings</span></div></div>
+  </div>
+</main>
+<script src="../../../skills/presentation/assets/runtime/pitchentic-screen.js"></script>
+</body></html>

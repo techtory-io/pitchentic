@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-pe-format="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kettle — Seed pitch (demo)</title>
+<link rel="stylesheet" href="../../skills/presentation/assets/runtime/pitchentic.css">
+<style>
+  /* Theme: tokens taken from the app (screens/shared.css). */
+  :root {
+    --pe-bg: #15110E; --pe-bg-2: #1E1915;
+    --pe-fg: #FBF7F2; --pe-muted: rgba(251, 247, 242, .64); --pe-faint: rgba(251, 247, 242, .4);
+    --pe-accent: #E8643C; --pe-accent-2: #F4A259; --pe-positive: #3D9A6B;
+    --pe-surface: rgba(251, 247, 242, .05); --pe-surface-2: rgba(251, 247, 242, .09); --pe-border: rgba(251, 247, 242, .12);
+  }
+  .kettle-mark { width: 120px; height: 120px; border-radius: 30px; background: linear-gradient(135deg, #F4A259, #E8643C 55%, #B9412A); display: grid; place-items: center; box-shadow: 0 30px 80px rgba(232, 100, 60, .35); }
+  .kettle-mark svg { width: 64px; height: 64px; }
+</style>
+</head>
+<body>
+<main class="pe-deck" data-pe-transition="slide">
+
+  <!-- 1. Title -->
+  <section class="pe-slide pe-glow pe-center" data-pe-title="Kettle" data-pe-transition="zoom">
+    <div class="kettle-mark" data-pe-enter="pop" data-pe-morph="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 11h14l-1 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM9 7c0-2 6-2 6 0M12 5v2M19 13h2"/></svg>
+    </div>
+    <h1 class="pe-hero" data-pe-enter="rise" data-pe-delay="120">Dinner, <span class="pe-gradient-text">decided.</span></h1>
+    <p class="pe-lead" data-pe-enter="fade" data-pe-delay="260">Kettle plans the week's meals and writes the grocery list for you.</p>
+    <span class="pe-tag-demo" data-pe-enter="fade" data-pe-delay="420">DEMO DECK · FICTIONAL APP</span>
+    <aside class="pe-notes">Open with the one-liner. Pause after "decided".</aside>
+  </section>
+
+  <!-- 2. Problem with counters -->
+  <section class="pe-slide" data-pe-title="Problem">
+    <div class="pe-kicker" data-pe-enter="fade">The problem</div>
+    <h2 class="pe-h1" data-pe-enter="rise" style="max-width: 1300px">"What's for dinner?" is asked every single day.</h2>
+    <div class="pe-grid-3" data-pe-stagger="120" style="margin-top: 24px">
+      <div class="pe-stat" data-pe-enter="rise"><div class="pe-stat-value"><span data-pe-count="40" data-pe-suffix=" min">40 min</span></div><div class="pe-stat-label">illustrative: daily time spent deciding and shopping</div></div>
+      <div class="pe-stat" data-pe-enter="rise"><div class="pe-stat-value"><span data-pe-count="3" data-pe-suffix="×">3×</span></div><div class="pe-stat-label">illustrative: grocery trips per week</div></div>
+      <div class="pe-stat" data-pe-enter="rise"><div class="pe-stat-value"><span data-pe-count="30" data-pe-suffix="%">30%</span></div><div class="pe-stat-label">illustrative: food bought and never cooked</div></div>
+    </div>
+    <div class="pe-source">Figures in this demo are placeholders. A real deck cites a source for every number.</div>
+  </section>
+
+  <!-- 3. Product: iPhone with a screen flow and taps -->
+  <section class="pe-slide" data-pe-title="Product">
+    <div class="pe-split">
+      <div class="pe-col">
+        <div class="pe-kicker" data-pe-enter="fade">The product</div>
+        <h2 class="pe-h1" data-pe-enter="rise">Plan, cook, shop. <span class="pe-accent">One tap each.</span></h2>
+        <ul class="pe-list" data-pe-stagger="110" style="margin-top: 20px">
+          <li data-pe-enter="left">A week of meals, planned around you</li>
+          <li data-pe-enter="left">Recipes scaled to your household</li>
+          <li data-pe-enter="left">The grocery list writes itself</li>
+        </ul>
+      </div>
+      <div class="pe-stage">
+        <div class="pe-device" data-device="iphone" data-viewport="402x874"
+             data-flow="screens/home.html|screens/recipe.html|screens/list.html" data-taps="50,40|50,93|" data-flow-interval="3000"
+             data-pe-enter="float" data-pe-depth="0.02" style="width: 430px" aria-label="Kettle home screen"></div>
+      </div>
+    </div>
+    <aside class="pe-notes">The phone walks through the real flow: plan → recipe → grocery list.</aside>
+  </section>
+
+  <!-- 4. Live demo: interactive device -->
+  <section class="pe-slide pe-glow pe-center" data-pe-title="Try it">
+    <div class="pe-row" style="gap: 120px">
+      <div class="pe-col" style="text-align: left; align-items: flex-start; max-width: 640px">
+        <div class="pe-kicker" data-pe-enter="fade">Live demo</div>
+        <h2 class="pe-h1" data-pe-enter="rise">Tap through it.</h2>
+        <p class="pe-lead" data-pe-enter="fade" data-pe-delay="200">This phone is interactive: tap tonight's dinner, add it to the list, tick items off. Arrow keys still move the deck.</p>
+      </div>
+      <div class="pe-device pe-tilt-right" data-device="iphone" data-viewport="402x874" data-src="screens/home.html" data-interactive
+           data-pe-enter="tilt" style="width: 380px" aria-label="Interactive Kettle prototype"></div>
+    </div>
+  </section>
+
+  <!-- 5. Features grid with morph target -->
+  <section class="pe-slide" data-pe-title="How it works" data-pe-transition="morph">
+    <div class="pe-row" style="gap: 32px">
+      <div class="kettle-mark" data-pe-morph="mark" style="width: 72px; height: 72px; border-radius: 18px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" style="width: 40px; height: 40px"><path d="M5 11h14l-1 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM9 7c0-2 6-2 6 0M12 5v2M19 13h2"/></svg></div>
+      <h2 class="pe-h2" data-pe-enter="rise">How it works</h2>
+    </div>
+    <div class="pe-grid-3" data-pe-stagger="90">
+      <div class="pe-card" data-pe-enter="rise"><div class="pe-card-icon">①</div><h3>Tell it your week</h3><p>Diet, household size, nights you're out.</p></div>
+      <div class="pe-card" data-pe-enter="rise"><div class="pe-card-icon">②</div><h3>Get a plan</h3><p>Seven dinners that share ingredients.</p></div>
+      <div class="pe-card" data-pe-enter="rise"><div class="pe-card-icon">③</div><h3>Shop once</h3><p>One list, grouped by aisle.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Web dashboard in a browser frame with auto-scroll -->
+  <section class="pe-slide pe-light pe-top" data-pe-title="Web" data-pe-transition="fade" style="gap: 28px">
+    <div class="pe-kicker" data-pe-enter="fade">Also on the web</div>
+    <h2 class="pe-h2" data-pe-enter="rise">The same plan on every screen.</h2>
+    <div class="pe-device" data-device="browser" data-url="app.kettle.example" data-viewport="1280x800" data-content-height="1300"
+         data-src="screens/web.html" data-scroll="6000" data-pe-enter="tilt" style="width: 1040px; margin: 0 auto"></div>
+  </section>
+
+  <!-- 7. Market -->
+  <section class="pe-slide" data-pe-title="Market">
+    <div class="pe-split">
+      <div class="pe-col">
+        <div class="pe-kicker" data-pe-enter="fade">Market</div>
+        <h2 class="pe-h1" data-pe-enter="rise">A big table to sit at.</h2>
+        <p class="pe-lead" data-pe-enter="fade" data-pe-delay="150">Placeholder figures: a real run sizes the market from cited sources, bottom-up.</p>
+      </div>
+      <div class="pe-stage">
+        <div class="pe-market">
+          <div data-pe-enter="scale"><b><span data-pe-count="12" data-pe-prefix="$" data-pe-suffix="B">$12B</span></b><span>TAM (placeholder)</span></div>
+          <div data-pe-enter="scale" data-pe-delay="150"><b><span data-pe-count="2.4" data-pe-decimals="1" data-pe-prefix="$" data-pe-suffix="B">$2.4B</span></b><span>SAM</span></div>
+          <div data-pe-enter="pop" data-pe-delay="300"><b>$180M</b><span>SOM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Competition table with builds -->
+  <section class="pe-slide" data-pe-title="Competition">
+    <div class="pe-kicker" data-pe-enter="fade">Landscape</div>
+    <h2 class="pe-h2" data-pe-enter="rise">Where Kettle fits</h2>
+    <table class="pe-table" data-pe-enter="fade" data-pe-delay="150">
+      <thead><tr><th></th><th class="is-us">Kettle</th><th>Recipe apps</th><th>Meal kits</th><th>Notes app</th></tr></thead>
+      <tbody>
+        <tr><td>Weekly plan</td><td class="is-us pe-yes"></td><td class="pe-part"></td><td class="pe-yes"></td><td class="pe-no"></td></tr>
+        <tr data-pe-build="1"><td>Grocery list from plan</td><td class="is-us pe-yes"></td><td class="pe-part"></td><td class="pe-no"></td><td class="pe-no"></td></tr>
+        <tr data-pe-build="2"><td>Uses your own store</td><td class="is-us pe-yes"></td><td class="pe-yes"></td><td class="pe-no"></td><td class="pe-yes"></td></tr>
+        <tr data-pe-build="3"><td>No subscription box</td><td class="is-us pe-yes"></td><td class="pe-yes"></td><td class="pe-no"></td><td class="pe-yes"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 9. Traction chart with bars and a drawn line -->
+  <section class="pe-slide" data-pe-title="Traction">
+    <div class="pe-split-wide">
+      <div class="pe-col">
+        <div class="pe-kicker" data-pe-enter="fade">Traction (placeholder)</div>
+        <div class="pe-bars" data-pe-stagger="90" style="height: 520px">
+          <div class="pe-bar-col"><div class="pe-bar" style="--v:.18" data-value="1.2k" data-pe-enter="grow-y"></div><span class="pe-bar-label">Q1</span></div>
+          <div class="pe-bar-col"><div class="pe-bar" style="--v:.3" data-value="2.1k" data-pe-enter="grow-y"></div><span class="pe-bar-label">Q2</span></div>
+          <div class="pe-bar-col"><div class="pe-bar" style="--v:.52" data-value="3.6k" data-pe-enter="grow-y"></div><span class="pe-bar-label">Q3</span></div>
+          <div class="pe-bar-col"><div class="pe-bar" style="--v:.86" data-value="6.0k" data-pe-enter="grow-y"></div><span class="pe-bar-label">Q4</span></div>
+        </div>
+      </div>
+      <div class="pe-col">
+        <h2 class="pe-h2" data-pe-enter="rise">Weekly planners</h2>
+        <div class="pe-chart" data-pe-enter="fade">
+          <svg viewBox="0 0 600 260"><path d="M0 240 C 100 230, 160 200, 240 170 S 420 90, 600 20" fill="none" stroke="var(--pe-accent-2)" stroke-width="8" stroke-linecap="round" data-pe-draw/></svg>
+        </div>
+        <p class="pe-lead pe-small" data-pe-build="1">Each build step reveals the next point of the story.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Roadmap -->
+  <section class="pe-slide" data-pe-title="Roadmap">
+    <div class="pe-kicker" data-pe-enter="fade">Roadmap</div>
+    <h2 class="pe-h2" data-pe-enter="rise">What comes next</h2>
+    <div class="pe-timeline" data-pe-stagger="140">
+      <div class="pe-milestone is-done" data-pe-enter="rise"><b>Shipped</b><span>iOS app, weekly plans, grocery list</span></div>
+      <div class="pe-milestone" data-pe-enter="rise"><b>Next</b><span>Android and web</span></div>
+      <div class="pe-milestone" data-pe-enter="rise"><b>Later</b><span>Pantry tracking</span></div>
+      <div class="pe-milestone" data-pe-enter="rise"><b>Vision</b><span>Store pickup in one tap</span></div>
+    </div>
+  </section>
+
+  <!-- 11. Contact -->
+  <section class="pe-slide pe-glow" data-pe-title="Contact" data-pe-transition="zoom">
+    <div class="pe-split">
+      <div class="pe-col">
+        <div class="pe-kicker" data-pe-enter="fade">Let's talk</div>
+        <h2 class="pe-hero" data-pe-enter="rise">Thank you.</h2>
+        <div class="pe-contact" data-pe-stagger="90" style="margin-top: 30px">
+          <span data-pe-enter="left"><i>👤</i>Alex Example · Founder</span>
+          <a href="mailto:hello@kettle.example" data-pe-enter="left"><i>✉</i>hello@kettle.example</a>
+          <a href="https://kettle.example" data-pe-enter="left"><i>↗</i>kettle.example</a>
+        </div>
+      </div>
+      <div class="pe-stage">
+        <div class="pe-device pe-tilt-left" data-device="iphone" data-viewport="402x874" data-src="screens/recipe.html" data-pe-enter="float" data-pe-depth="0.03" style="width: 400px"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../skills/presentation/assets/runtime/pitchentic.js"></script>
+</body>
+</html>

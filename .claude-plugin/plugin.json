@@ -1,0 +1,34 @@
+{
+  "name": "pitchentic",
+  "displayName": "Pitchentic",
+  "version": "0.1.0",
+  "description": "Turn any web, native mobile (SwiftUI, UIKit, Jetpack Compose, Android XML) or cross-platform (Flutter, React Native, Expo, .NET MAUI, KMP) codebase into an interactive HTML pitch presentation with smooth 60fps animations. /pitchentic:presentation interviews you (format, slide count, purpose, slide picks, contact, customization), reads the code, generates realistic mock data from the data models, rebuilds the real screens as live HTML replicas inside device frames, researches competitors and market when you want, and delivers an offline deck with presenter view, overview, PDF export, and no app build, simulator, or emulator.",
+  "author": {
+    "name": "Techtory"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pitch-deck",
+    "presentation",
+    "slides",
+    "investor-pitch",
+    "sales-demo",
+    "interactive",
+    "html-slides",
+    "60fps",
+    "animations",
+    "mock-data",
+    "app-mockups",
+    "web",
+    "ios",
+    "android",
+    "swiftui",
+    "jetpack-compose",
+    "flutter",
+    "react-native",
+    "expo",
+    "nextjs",
+    "market-research",
+    "competitor-analysis"
+  ]
+}

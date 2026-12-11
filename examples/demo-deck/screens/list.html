@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=402">
+<link rel="stylesheet" href="shared.css">
+<style>
+.wrap{padding:6px 20px}
+h1{font:700 34px/1.1 -apple-system,system-ui;letter-spacing:-.02em;margin:6px 0 16px}
+.group{font:600 13px/1 system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:16px}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid #D9CFC4;flex:none}
+.item.is-on .box{background:var(--green);border-color:var(--green)}
+.item.is-on b{text-decoration:line-through;color:var(--muted)}
+.item span{margin-left:auto;color:var(--muted);font-size:14px}
+.toast{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-size:15px}
+</style></head><body>
+<div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="bat"></i></span></div>
+<div class="wrap">
+  <h1>Groceries</h1>
+  <div class="toast">5 items added from Roasted veggie grain bowl</div>
+  <div class="group">Produce</div>
+  <div class="item" data-toggle-class="is-on"><div class="box"></div><b>Sweet potato</b><span>2</span></div>
+  <div class="item is-on" data-toggle-class="is-on"><div class="box"></div><b>Lemons</b><span>3</span></div>
+  <div class="item" data-toggle-class="is-on"><div class="box"></div><b>Baby spinach</b><span>1 bag</span></div>
+  <div class="group">Pantry</div>
+  <div class="item" data-toggle-class="is-on"><div class="box"></div><b>Farro</b><span>1 cup</span></div>
+  <div class="item" data-toggle-class="is-on"><div class="box"></div><b>Chickpeas</b><span>2 cans</span></div>
+  <div class="item" data-toggle-class="is-on"><div class="box"></div><b>Tahini</b><span>1 jar</span></div>
+</div>
+<nav class="tabbar">
+  <div class="tab" data-goto="home.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Plan</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Recipes</div>
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Groceries</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../../../skills/presentation/assets/runtime/pitchentic-screen.js"></script>
+</body></html>

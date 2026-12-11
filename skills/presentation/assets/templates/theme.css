@@ -1,0 +1,18 @@
+/* Pitchentic theme — values from the app's design tokens. Record each source in brief.md. */
+/* @font-face { font-family: "Brand"; src: url("assets/fonts/Brand-Bold.woff2") format("woff2"); font-weight: 700; } */
+:root {
+  --pe-bg: {{#0b0b10}};
+  --pe-bg-2: {{#14141c}};
+  --pe-fg: {{#f5f5f7}};
+  --pe-muted: {{rgba(245,245,247,.62)}};
+  --pe-faint: {{rgba(245,245,247,.38)}};
+  --pe-accent: {{brand primary}};
+  --pe-accent-2: {{brand secondary}};
+  --pe-on-accent: {{#ffffff}};
+  --pe-surface: {{rgba(255,255,255,.06)}};
+  --pe-surface-2: {{rgba(255,255,255,.1)}};
+  --pe-border: {{rgba(255,255,255,.12)}};
+  --pe-font-display: {{"Brand", -apple-system, system-ui, sans-serif}};
+  --pe-font-body: {{"Brand Text", -apple-system, system-ui, sans-serif}};
+  --pe-radius: {{28px}};
+}

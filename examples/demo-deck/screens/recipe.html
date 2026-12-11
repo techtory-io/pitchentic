@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=402">
+<link rel="stylesheet" href="shared.css">
+<style>
+.img{height:360px;background:radial-gradient(circle at 50% 58%,#F9E0B5 0 120px,#E9A35E 121px 150px,transparent 151px),linear-gradient(160deg,#F6B26B,#C5502F);position:relative}
+.img::after{content:"";position:absolute;left:50%;top:58%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle at 30% 35%,#7FB069 0 26px,transparent 27px),radial-gradient(circle at 66% 44%,#E4572E 0 30px,transparent 31px),radial-gradient(circle at 44% 72%,#F3DE8A 0 24px,transparent 25px),radial-gradient(circle at 70% 75%,#7FB069 0 18px,transparent 19px)}
+.back{position:absolute;left:16px;top:62px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:22px;z-index:2}
+.sheet{position:relative;margin-top:-28px;background:#FBF7F2;border-radius:28px 28px 0 0;padding:24px 20px}
+h1{font:700 28px/1.15 -apple-system,system-ui;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;margin:14px 0 20px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}
+h3{font:700 19px/1 -apple-system,system-ui;margin-bottom:12px}
+.ing{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ing span{color:var(--muted)}
+.cta{position:absolute;left:20px;right:20px;bottom:40px;height:54px;border-radius:16px;background:var(--brand);color:#fff;font:600 17px/54px system-ui;text-align:center;box-shadow:0 10px 30px rgba(232,100,60,.35)}
+</style></head><body>
+<div class="status" style="position:absolute;left:0;right:0;color:#fff;z-index:3"><span>9:41</span><span class="icons"><i></i><i></i><i class="bat"></i></span></div>
+<div class="back" data-goto="back">‹</div>
+<div class="img"></div>
+<div class="sheet">
+  <h1>Roasted veggie grain bowl</h1>
+  <div class="chips"><span class="chip">35 min</span><span class="chip">4 servings</span><span class="chip">Vegetarian</span></div>
+  <h3>Ingredients</h3>
+  <div class="ing">Farro<span>1 cup</span></div>
+  <div class="ing">Sweet potato<span>2 medium</span></div>
+  <div class="ing">Chickpeas<span>1 can</span></div>
+  <div class="ing">Tahini<span>3 tbsp</span></div>
+</div>
+<div class="cta" data-goto="list.html">Add to grocery list</div>
+<div class="home-ind"></div>
+<script src="../../../skills/presentation/assets/runtime/pitchentic-screen.js"></script>
+</body></html>
