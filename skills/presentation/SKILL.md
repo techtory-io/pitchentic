@@ -1,6 +1,6 @@
 ---
 name: presentation
-description: Turns any web, native mobile (SwiftUI, UIKit, Jetpack Compose, Android XML) or cross-platform (Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic) codebase into an interactive HTML pitch presentation with smooth 60fps animations. It interviews the user (desktop or mobile format, number of slides, purpose of the pitch, which slides from a list suggested for this project and purpose, the contact slide, and whether to customize each slide or let Pitchentic research and surprise them), reads the code, generates realistic mock data from the app's data models, rebuilds the app's real screens as live HTML replicas inside device frames (clickable and animated, not videos), researches competitors, market size and the tech stack when asked, and delivers an offline deck with presenter view, overview grid, and PDF export. No app build, simulator, or emulator is needed. Invoke when the user runs /pitchentic:presentation, or asks to make a pitch deck, investor deck, sales deck, demo-day deck, product presentation, or slides from a repository.
+description: Turns any web, native mobile (SwiftUI, UIKit, Jetpack Compose, Android XML) or cross-platform (Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic) codebase into an interactive HTML pitch presentation with smooth 60fps animations. It interviews the user (desktop or mobile format, number of slides, purpose of the pitch, which slides from a list suggested for this project and purpose, the contact slide, and whether to customize each slide or let Pitchentic research and surprise them), reads the code, generates realistic mock data from the app's data models, rebuilds the app's real screens as live HTML replicas inside device frames (clickable and animated, not videos), researches competitors, market size and the tech stack when asked, and delivers an upload-ready static website (plus an offline deck, presenter view, overview grid, and PDF export). No app build, simulator, or emulator is needed. Invoke when the user runs /pitchentic:presentation, or asks to make a pitch deck, investor deck, sales deck, demo-day deck, product presentation, or slides from a repository.
 user-invocable: true
 ---
 
@@ -8,7 +8,7 @@ user-invocable: true
 
 ## Mission
 
-Make the presentation a founder, product lead, or sales engineer would want to give about this app: a short, honest story with the product itself as the proof. Read the repository, interview the user, generate believable mock data shaped exactly like the app's models, rebuild the app's real screens as HTML replicas, and place them as **live, interactive screens** inside device frames on animated slides. The deck is a self-contained folder that opens in any modern browser, runs at the display's frame rate, works offline, and exports to PDF.
+Make the presentation a founder, product lead, or sales engineer would want to give about this app: a short, honest story with the product itself as the proof. Read the repository, interview the user, generate believable mock data shaped exactly like the app's models, rebuild the app's real screens as HTML replicas, and place them as **live, interactive screens** inside device frames on animated slides. The end result is a built static website, `pitchentic/web/`, ready to upload to any host as is, plus a zip of it; it opens in any modern browser, runs at the display's frame rate, works offline, and exports to PDF.
 
 The app is never built, installed, or launched. A SwiftUI or Compose screen is translated to HTML/CSS the same way a React screen is.
 
@@ -130,9 +130,16 @@ python scripts/export_deck.py pitchentic/deck/index.html --out pitchentic/.pitch
 ### Phase 9 — Deliver
 
 1. Unless the user declined it, export the PDF and PNGs to `pitchentic/exports/` with `scripts/export_deck.py` (static, fully built slides; screen flows show their first screen).
-2. Delete `pitchentic/.pitchentic-work/`.
-3. Tell the user how to open it: double-click `deck/index.html` in a real browser, or serve the folder (`python3 -m http.server` in `pitchentic/deck`) and open `http://127.0.0.1:8000/`. Some editors' and apps' built-in file previews show a static snapshot of an HTML file without its linked CSS, fonts and scripts, so a screen opened there looks like unstyled text even though the deck is fine. Never point the user at a single `screens/*.html` file in such a preview.
-4. Confirm nothing outside `pitchentic/` changed (`git status` when it is a git repository).
+2. **Build the website** (always; this is the deliverable):
+
+   ```bash
+   python scripts/build_web.py pitchentic/deck
+   ```
+
+   It writes `pitchentic/web/` (index.html at the root, every path relative, so it works on any static host and under any sub-path) and `pitchentic/exports/<name>-web.zip`. It removes speaker notes from the page source, adds a favicon, description and Open Graph tags, blocks search engines (`noindex` + robots.txt), fingerprints CSS/JS with `?v=<hash>`, copies `deck.pdf` and slide 1 as `og.png`, writes `_headers`, and fails on missing files or network loads. Pass `--base-url https://…` when the user knows the address (link previews then show slide 1), `--index` only if they want it findable, `--keep-notes` only if they asked. Serve `web/` once (`python3 -m http.server` inside it) and check a few slides before handing it over.
+3. Delete `pitchentic/.pitchentic-work/`.
+4. Tell the user how to open it: double-click `deck/index.html` in a real browser, or serve the folder (`python3 -m http.server` in `pitchentic/deck`) and open `http://127.0.0.1:8000/`. Some editors' and apps' built-in file previews show a static snapshot of an HTML file without its linked CSS, fonts and scripts, so a screen opened there looks like unstyled text even though the deck is fine. Never point the user at a single `screens/*.html` file in such a preview.
+5. Confirm nothing outside `pitchentic/` changed (`git status` when it is a git repository).
 
 Final structure:
 
@@ -148,10 +155,14 @@ pitchentic/
 │   ├── screens/        # live HTML replicas of the app's screens + shared.css
 │   ├── mock/           # mock.js and README.md
 │   └── assets/         # fonts, logo, icons, images copied from the repo
-└── exports/            # deck.pdf and slides/*.png
+├── web/                # THE DELIVERABLE: built static site, upload this folder as is
+│   ├── index.html      # deck without speaker notes, + favicon, meta, noindex
+│   ├── deck.pdf, og.png, robots.txt, _headers
+│   └── runtime/ screens/ mock/ assets/ theme.css
+└── exports/            # deck.pdf, slides/*.png, <name>-web.zip
 ```
 
-The final message states: where the deck is and how to open it (double-click `pitchentic/deck/index.html`, or `python -m http.server` in that folder for browsers that restrict local iframes); the keyboard controls (→/Space next, ← back, O overview, F full screen, S presenter window with notes and timer, B black screen, number + Enter to jump); the format and slide list with what each shows; which screens are interactive; the answers used and which were defaults; the research sources; the placeholders and facts the user still needs to supply; the approximations in the screens; that the data on screens is mock data; and that the app source was not changed.
+The final message states: where the built website and its zip are and how to publish them (drag the zip or the `web/` folder into Netlify Drop, Cloudflare Pages, or Vercel; upload the folder's contents to S3, GitHub Pages, or any web server; nothing to install or build), that notes were removed and search engines are blocked; where the editable deck is and how to open it (double-click `pitchentic/deck/index.html`, or `python -m http.server` in that folder for browsers that restrict local iframes); the keyboard controls (→/Space next, ← back, O overview, F full screen, S presenter window with notes and timer, B black screen, number + Enter to jump); the format and slide list with what each shows; which screens are interactive; the answers used and which were defaults; the research sources; the placeholders and facts the user still needs to supply; the approximations in the screens; that the data on screens is mock data; and that the app source was not changed.
 
 ## Failure handling
 

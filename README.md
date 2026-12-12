@@ -56,7 +56,7 @@ claude plugin install pitchentic@pitchentic-marketplace
 /pitchentic:presentation
 ```
 
-**3. Answer a few questions,** then open `pitchentic/deck/index.html` in any browser and press <kbd>→</kbd>.
+**3. Answer a few questions.** You get `pitchentic/web/`, a built static website ready to upload anywhere, and a zip of it. To look at it locally, open `pitchentic/deck/index.html` in any browser and press <kbd>→</kbd>.
 
 ### Requirements
 
@@ -96,7 +96,7 @@ flowchart LR
 | **6. Screens** | Rebuilds the chosen screens as HTML at the real device viewport, with literal values for every color, size, spacing, and string. Canvas and game renderers are ported from their drawing data. |
 | **7. Deck** | Writes the slides, theme, entrances, builds, flows, and speaker notes. |
 | **8. Check** | Runs the validator, renders every slide, checks overflow and contrast, measures frame rate in a browser, and traces every number back to its source. |
-| **9. Deliver** | Writes the deck folder plus `deck.pdf` and one PNG per slide. Nothing outside `pitchentic/` is touched. |
+| **9. Deliver** | Builds the upload-ready website `pitchentic/web/` and its zip, plus `deck.pdf` and one PNG per slide. Nothing outside `pitchentic/` is touched. |
 
 ## The questionnaire
 
@@ -121,15 +121,35 @@ pitchentic/
 ├── brief.md            # project summary, your answers, slide plan with evidence
 ├── research.md         # competitors, market, trends, tech — with sources and dates
 ├── evidence-map.md     # every claim → source; every screen → source files and approximations
-├── deck/               # open index.html, or zip this folder and send it
+├── web/                # ★ the built website — upload this folder as is
+├── deck/               # the editable source of the deck
 │   ├── index.html
 │   ├── theme.css       # your brand tokens
 │   ├── runtime/        # the presentation engine (no dependencies, works offline)
 │   ├── screens/        # live HTML replicas of your app's screens
 │   ├── mock/           # mock data shaped like your models
 │   └── assets/         # fonts, logo, images from your repo
-└── exports/            # deck.pdf + one PNG per slide
+└── exports/            # deck.pdf, one PNG per slide, <name>-web.zip
 ```
+
+### Publishing
+
+`pitchentic/web/` is a finished static site: no build step, no dependencies, and every path is relative, so it works at a domain root or under any sub-path.
+
+| Host | How |
+|---|---|
+| Netlify Drop, Cloudflare Pages, Vercel | Drag the `web/` folder or `exports/<name>-web.zip` into the dashboard |
+| GitHub Pages | Commit the contents of `web/` to a `gh-pages` branch or a `/docs` folder |
+| S3, GCS, any web server | Upload the contents of `web/` |
+| Email or data room | Send the zip; it opens offline from `index.html` |
+
+The build strips speaker notes from the public page, blocks search engines (`noindex` plus robots.txt), adds a favicon and link-preview tags, and fingerprints CSS/JS so a re-upload is never served stale. Rebuild with different options:
+
+```bash
+python3 skills/presentation/scripts/build_web.py pitchentic/deck --base-url https://pitch.example.com
+```
+
+`--base-url` turns on the slide-1 link preview image, `--index` allows search engines, and `--keep-notes` keeps speaker notes in the page.
 
 <table>
 <tr>
@@ -243,6 +263,7 @@ All scripts use only the Python standard library, except the PDF export, which n
 | Script | Purpose |
 |---|---|
 | `scripts/validate_deck.py deck/index.html --expect-slides 10 --brief brief.md` | Checks structure, titles and notes, the contact slide, missing files, network loads, layout-property animations, placeholder text, and that `research.md` and `evidence-map.md` exist. Lists every figure that needs a source. |
+| `scripts/build_web.py pitchentic/deck` | Builds the upload-ready site `pitchentic/web/` and its zip: notes removed, favicon and meta added, noindex, fingerprinted assets, `_headers`, and a missing-file and network check. Options: `--base-url`, `--index`, `--keep-notes`, `--no-pdf`, `--no-zip`. |
 | `scripts/export_deck.py deck/index.html` | Writes one PNG per slide (fully built, no motion) and `deck.pdf`. Options: `--out`, `--scale`, `--no-pdf`. |
 | `scripts/render_html.py` | Headless-Chromium renderer (over CDP, standard library only) used for screen checks and export. Adapted from [Storify](https://github.com/techtory-io/storify). |
 
@@ -259,7 +280,7 @@ All scripts use only the Python standard library, except the PDF export, which n
 │   │                            # mock data, research, slide catalog, design, runtime API
 │   ├── assets/runtime/          # pitchentic.css, pitchentic.js, pitchentic-screen.js
 │   ├── assets/templates/        # deck, theme, and brief starters
-│   └── scripts/                 # validate_deck.py, export_deck.py, render_html.py
+│   └── scripts/                 # build_web.py, validate_deck.py, export_deck.py, render_html.py
 ├── examples/demo-deck/          # the Kettle demo (desktop + mobile)
 └── docs/images/                 # README images
 ```
@@ -289,7 +310,7 @@ Only what Claude Code itself processes. The research phase searches the web with
 Yes. It's plain HTML and CSS with documented `data-pe-*` attributes. Change a headline, reorder slides, or swap a screen by hand, or ask Claude to do it.
 
 **How do I share it?**
-Zip `pitchentic/deck/` and send it; it opens offline in any browser. Or send `exports/deck.pdf` when motion doesn't matter.
+Upload `pitchentic/web/` to any static host and send the link, or send `exports/<name>-web.zip`, which opens offline in any browser. Send `exports/deck.pdf` when motion doesn't matter.
 
 **Does it make videos?**
 No, by design. A live deck stays sharp and interactive. For store videos and screenshots, see the sister plugin [Storify](https://github.com/techtory-io/storify).
